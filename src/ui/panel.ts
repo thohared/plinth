@@ -238,11 +238,14 @@ export function createPanel(root: HTMLElement, store: SettingsStore, layoutChang
     const button = document.createElement('button'); button.id = 'png-export'; button.type = 'button'; button.textContent = 'Export PNG';
     const status = document.createElement('p'); status.id = 'png-status'; status.setAttribute('role', 'status'); status.setAttribute('aria-live', 'polite');
     const link = document.createElement('a'); link.id = 'png-download'; link.textContent = 'Download PNG'; link.hidden = true;
+    const portfolio = document.createElement('a'); portfolio.id = 'png-portfolio'; portfolio.textContent = 'Visit thohared.dev ↗';
+    portfolio.href = 'https://thohared.dev/'; portfolio.target = '_blank'; portfolio.rel = 'noopener noreferrer';
+    portfolio.setAttribute('aria-label', 'Visit thohared.dev (opens in a new tab)');
     const reload = document.createElement('button'); reload.id = 'png-reload'; reload.type = 'button'; reload.textContent = 'Reload page'; reload.hidden = true;
     reload.addEventListener('click', () => window.location.reload(), { signal });
     scale.addEventListener('change', () => attemptEdit(scale, () => store.apply({pngScale:Number(scale.value) as ExportScale})), {signal});
     button.addEventListener('click', () => { if (recovery === 'ready') void exporter.run(store.get().pngScale).catch(() => {}); }, { signal });
-    link.addEventListener('click', () => { status.textContent = 'Download started. Check your downloads.'; }, { signal });
+    link.addEventListener('click', () => { status.replaceChildren('Download started. Check your downloads.', portfolio); }, { signal });
     const feedback = document.createElement('div'); feedback.id = 'png-feedback';
     feedback.append(status, link, reload);
     png.append(scale, button, feedback);
@@ -253,7 +256,7 @@ export function createPanel(root: HTMLElement, store: SettingsStore, layoutChang
         ? 'Restoring the preview. If it does not return, reload the page and choose your image again.' : 'Restoring the preview…';
       reload.hidden = !['lost', 'failed'].includes(recovery);
       link.hidden = !value.result || recovery !== 'ready';
-      if (value.result && recovery === 'ready') { link.href = value.result.url; link.download = value.result.filename; link.textContent = `Download PNG · ${value.result.width} × ${value.result.height}`; }
+      if (value.result && recovery === 'ready') { link.href = value.result.url; link.download = value.result.filename; link.textContent = `Download PNG · ${value.result.width} × ${value.result.height}`; status.append(portfolio); }
       else { link.removeAttribute('href'); link.removeAttribute('download'); }
     }
     refreshExport = () => display(exporter.get());

@@ -228,6 +228,8 @@ body:not(.editor):not(.pg) #panel { max-width:640px; margin:auto; }
   box-shadow:0 -4px 12px #0000000a; overflow:visible;
 }
 .editor #png-feedback #png-status { min-height:0; overflow-y:auto; margin:0; overscroll-behavior:contain; }
+.editor #png-portfolio { display:flex; align-items:center; min-height:44px; width:fit-content; color:var(--ink); text-underline-offset:3px; }
+.editor #png-portfolio:focus-visible { outline:2px solid currentColor; outline-offset:-2px; border-radius:4px; }
 .editor #png-feedback :is(#png-download,#png-reload) { margin:0; }
 .editor #png-feedback:not(:has(#png-status:not(:empty),#png-download:not([hidden]),#png-reload:not([hidden]))) { display:none; }
 @media(min-width:900px) {
