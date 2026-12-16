@@ -1364,5 +1364,27 @@ Runtime implementacija, stvarna provera paketa i Store objava slede odvojeno.
    vlasnikov korak. Ne tvrditi instalacije, visoku poziciju ili market volume
    bez dokaza. Ova dopuna ne odobrava merge implementacije ili javnu objavu.
 
+### P-29: Portfolio invitation in PNG feedback (2026-12-16)
+
+Owner requested an invitation to visit thohared.dev when exporting an image.
+Planning amendment by Codex (GPT-6), T-P10z research F1–F5; standalone P-5 commit.
+
+After a PNG is successfully prepared, show a secondary English
+“Visit thohared.dev ↗” link in the existing export feedback. Keep it available
+after the user activates Download PNG; hide it during a new export, after a
+failure/invalidation or while graphics recovery is unavailable. The link opens
+https://thohared.dev/ in a new tab only on explicit activation, with noopener
+and noreferrer and an accessible new-tab description. Keep it touch/keyboard
+accessible within the existing scrollable feedback on desktop/mobile.
+
+This is a narrow §2.2 clarification for user-initiated external navigation:
+no background request, prefetch, redirect, new analytics event or image data
+transfer is added. P-20's existing visit analytics contract is unchanged.
+PNG pixels, filenames, dimensions, download flow and scene state are unchanged;
+no watermark or branding is added to the exported image. No dependency,
+storage, backend or render change. Reuse existing CI/PNG/PG checks and verify
+success/error visibility, ordinary download and link behavior on the preview.
+Independent fresh-context review remains required; no fixture changes.
+
 ## §10 Open TODO(spec)
 - Product-name question resolved by P-19: **Plinth**, effective when that amendment merges.
